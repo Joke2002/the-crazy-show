@@ -8,7 +8,9 @@ let sock: Socket | null = null;
 let offset = 0, best = 1e9;
 export function socket(): Socket {
   if (!sock) {
-    sock = SERVER ? io(SERVER, { transports: ["websocket", "polling"] }) : io({ transports: ["websocket", "polling"] });
+    // Start with plain HTTP and upgrade to WebSocket when the network lets it through: some school networks block WebSocket.
+    const opts = { transports: ["polling", "websocket"] };
+    sock = SERVER ? io(SERVER, opts) : io(opts);
     sock.on("lat", (ack: () => void) => ack());
     const sync = () => { const t = Date.now(); sock!.timeout(3000).emit("time", (e: unknown, s: number) => { if (e) return; const rtt = Date.now() - t; if (rtt < best + 30) { best = Math.min(best, rtt); offset = s + rtt / 2 - Date.now(); } }); };
     sock.on("connect", () => { best = 1e9; sync(); setTimeout(sync, 400); setTimeout(sync, 1200); });
