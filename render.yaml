@@ -1,0 +1,16 @@
+# Fits the free plan (512 MB) without a separate database: the embedded one is created during the build.
+# Its data is lost whenever the free service restarts. To keep it, add a DATABASE_URL variable.
+services:
+  - type: web
+    name: the-crazy-show
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build && npm run db:migrate
+    startCommand: npm run start:small
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"

@@ -1,0 +1,35 @@
+import type { LText } from "./types.ts";
+/** Catalogue for Sound Hunter. The synthesis recipes live in client/audio/hunter.ts under the same ids. */
+export interface SoundMeta { n: LText; clue: LText; g: "animal" | "home" | "machine" | "cartoon" | "music" | "nature" }
+export const SOUNDS: Record<string, SoundMeta> = {
+  cow: { n: { ky: "Уй", en: "Cow" }, clue: { ky: "Узун, жоон, төмөн үн. Жайлоодо көп.", en: "Long, deep and low. Common in pastures." }, g: "animal" },
+  cat: { n: { ky: "Мышык", en: "Cat" }, clue: { ky: "Ичке, өйдө чыгып анан түшөт. Тамак сурап жатат.", en: "Thin, rises then falls. Wants food." }, g: "animal" },
+  dog: { n: { ky: "Ит", en: "Dog" }, clue: { ky: "Кыска, катуу, кайталанма. Короону кайтарат.", en: "Short, loud, repeated. Guards the yard." }, g: "animal" },
+  frog: { n: { ky: "Бака", en: "Frog" }, clue: { ky: "Кыркыраган, кыска. Көлмөдө отурат.", en: "Croaky and short. Lives in a pond." }, g: "animal" },
+  bird: { n: { ky: "Чымчык", en: "Bird" }, clue: { ky: "Бийик, тез, чулдураган. Бутакта отурат.", en: "High, quick chirps. Sits on a branch." }, g: "animal" },
+  bee: { n: { ky: "Аары", en: "Bee" }, clue: { ky: "Тынымсыз ызылдайт. Бал жасайт.", en: "Non-stop buzzing. Makes honey." }, g: "animal" },
+  cuckoo: { n: { ky: "Күкүк", en: "Cuckoo" }, clue: { ky: "Эки нота: бийик, анан төмөн.", en: "Two notes: high, then low." }, g: "animal" },
+  phone: { n: { ky: "Эски телефон", en: "Old telephone" }, clue: { ky: "Шыңгырап, тыныгып, кайра шыңгырайт.", en: "Rings, pauses, rings again." }, g: "home" },
+  clock: { n: { ky: "Саат", en: "Clock" }, clue: { ky: "Бирдей ритм: тык-так.", en: "Perfectly even rhythm." }, g: "home" },
+  doorbell: { n: { ky: "Эшиктин коңгуроосу", en: "Doorbell" }, clue: { ky: "Эки таза нота. Конок келди!", en: "Two clean notes. Someone's here!" }, g: "home" },
+  knock: { n: { ky: "Эшик тыкылдатуу", en: "Door knock" }, clue: { ky: "Жыгачка үч жолу урулат.", en: "Three thuds on wood." }, g: "home" },
+  camera: { n: { ky: "Фотоаппарат", en: "Camera shutter" }, clue: { ky: "Эки өтө кыска чыкылдоо.", en: "Two tiny clicks." }, g: "home" },
+  typing: { n: { ky: "Клавиатура", en: "Keyboard typing" }, clue: { ky: "Көп майда чыкылдоо. Курстук иш жазылып жатат.", en: "Lots of small clicks. A deadline is near." }, g: "home" },
+  siren: { n: { ky: "Сирена", en: "Siren" }, clue: { ky: "Өйдө-ылдый термелет. Жол бошот!", en: "Swings up and down. Make way!" }, g: "machine" },
+  heli: { n: { ky: "Тик учак", en: "Helicopter" }, clue: { ky: "Тез-тез согулган аба. Асманда.", en: "Fast chopping air. In the sky." }, g: "machine" },
+  train: { n: { ky: "Поезд", en: "Train" }, clue: { ky: "Узун ышкырык, артынан ритм.", en: "A long whistle, then a rhythm." }, g: "machine" },
+  horn: { n: { ky: "Унаа сигналы", en: "Car horn" }, clue: { ky: "Эки кыска, ачуулуу үн. Тыгын.", en: "Two short angry blasts. Traffic." }, g: "machine" },
+  engine: { n: { ky: "Мотоцикл", en: "Motorbike" }, clue: { ky: "Күрүлдөп, барган сайын бийиктейт.", en: "Rumbles, climbing higher and higher." }, g: "machine" },
+  spring: { n: { ky: "Пружина", en: "Bouncing spring" }, clue: { ky: "Боинг! Термелип басылат.", en: "Boing! Wobbles out." }, g: "cartoon" },
+  slide: { n: { ky: "Кулап бараткан каарман", en: "Falling cartoon character" }, clue: { ky: "Бийиктен ылдый сыйгаланган ышкырык.", en: "A whistle sliding from high to low." }, g: "cartoon" },
+  laser: { n: { ky: "Лазер мылтык", en: "Laser gun" }, clue: { ky: "Пиу! Космостогу согуш.", en: "Pew! A battle in space." }, g: "cartoon" },
+  drum: { n: { ky: "Барабан", en: "Drums" }, clue: { ky: "Нота жок, ритм бар.", en: "No notes, only rhythm." }, g: "music" },
+  piano: { n: { ky: "Пианино", en: "Piano" }, clue: { ky: "Ак-кара клавиштер. Нота бат өчөт.", en: "Black and white keys. Notes fade." }, g: "music" },
+  flute: { n: { ky: "Чоор", en: "Flute" }, clue: { ky: "Дем менен ойнолот, жумшак.", en: "Played with breath, soft." }, g: "music" },
+  guitar: { n: { ky: "Гитара", en: "Guitar" }, clue: { ky: "Кылдар биринин артынан бири чертилет.", en: "Strings plucked one after another." }, g: "music" },
+  rain: { n: { ky: "Жамгыр", en: "Rain" }, clue: { ky: "Тегиз шуулдоо, майда тамчылар.", en: "Even hiss with tiny drops." }, g: "nature" },
+  thunder: { n: { ky: "Күн күркүрөө", en: "Thunder" }, clue: { ky: "Жарылуу, анан узун күркүрөө.", en: "A crack, then a long rumble." }, g: "nature" },
+  wind: { n: { ky: "Шамал", en: "Wind" }, clue: { ky: "Улуган аба, күчөп-басаңдайт.", en: "Howling air that swells and fades." }, g: "nature" },
+  drip: { n: { ky: "Суу тамчысы", en: "Dripping water" }, clue: { ky: "Бирден түшөт: тып… тып…", en: "One at a time: plip… plip…" }, g: "nature" },
+};
+export const SOUND_IDS = Object.keys(SOUNDS);

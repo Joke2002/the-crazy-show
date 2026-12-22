@@ -1,0 +1,52 @@
+{
+  "name": "the-crazy-show",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false --include \"server/**/*\" --include \"shared/**/*\" server/index.ts --dev",
+    "build": "next build && node scripts/build-server.mjs",
+    "start": "node dist/server.mjs",
+    "start:small": "node --liftoff-only --max-old-space-size=200 dist/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/unit/*.test.ts",
+    "loadtest": "tsx tests/load/loadtest.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx server/db/migrate-cli.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@fontsource/fira-sans-extra-condensed": "^5.3.1",
+    "compression": "^1.8.2",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
