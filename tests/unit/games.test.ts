@@ -52,18 +52,18 @@ for (const id of GAME_IDS) {
     const mod = REGISTRY[id].create(); const parts = [0, 1, 2].map((i) => ({ id: `p${i}`, nick: "x", avatar: 0, color: 0, team: 0, online: true }));
     const noop = () => {}; mod.initialize({ settings: DEFAULT_SETTINGS, difficulty: 2, mods: modifiersFor(DEFAULT_SETTINGS, null), participants: parts, edu: [], now: () => 5000, t: (x) => x.ky, pushHost: noop, pushPlayer: noop, pushAll: noop, frame: noop, tell: noop, stream: noop, cue: noop, buzz: noop, stat: noop, highlight: noop, finish: noop });
     mod.start();
-    for (const a of [null, 1, "x", [], {}, { m: ["a", 1] }, { m: [1e9, NaN] }, { v: 1e9 }, { o: -1 }, { i: 2.5 }, { q: "__proto__" }, { g: 99 }, { g: {} }, { pick: 7 }, { o: "s", p: [1, "2"] }, { v: 0.5, k: "laugh" }, { h: 5 }, { d: Infinity }]) for (const p of ["p0", "p1", "ghost"]) mod.handlePlayerAction(p, a, { at: 5000, rtt: 0 });
+    for (const a of [null, 1, "x", [], {}, { m: ["a", 1] }, { m: [1e9, NaN] }, { v: 1e9 }, { o: -1 }, { i: 2.5 }, { q: "__proto__" }, { g: 99 }, { g: {} }, { pick: 7 }, { o: "s", p: [1, "2"] }, { v: 0.5, k: "laugh" }, { h: 5 }, { d: Infinity }, { t: 1 }, { o: 1, b: 9 }, { o: 0.5, b: 1 }]) for (const p of ["p0", "p1", "ghost"]) mod.handlePlayerAction(p, a, { at: 5000, rtt: 0 });
     for (let i = 0; i < 20; i++) mod.update(0.05);
     for (const x of mod.calculateResults()) assert.ok(Number.isFinite(x.perf));
   });
 }
 test("a phone that does nothing earns little", () => {
-  for (const id of ["reflex", "memory", "sound", "quiz", "draw", "whoami", "race"] as GameId[]) { const r = run(id, { players: 5, silent: true }); assert.ok(Math.max(...r.res.map((x) => (x.played ? x.perf : 0))) <= 0.61, `${id} ${Math.max(...r.res.map((x) => x.perf))}`); }
+  for (const id of ["reflex", "memory", "sound", "quiz", "draw", "whoami", "race", "freeze", "tug", "tower", "bluff", "herd"] as GameId[]) { const r = run(id, { players: 5, silent: true }); assert.ok(Math.max(...r.res.map((x) => (x.played ? x.perf : 0))) <= 0.61, `${id} ${Math.max(...r.res.map((x) => x.perf))}`); }
 });
 test("phones never receive the answer early", () => {
   const settings = DEFAULT_SETTINGS; const parts = [0, 1].map((i) => ({ id: `p${i}`, nick: "x", avatar: 0, color: 0, team: 0, online: true })); const noop = () => {};
   const mk = (id: GameId) => { const m = REGISTRY[id].create(); m.initialize({ settings, difficulty: 2, mods: modifiersFor(settings, null), participants: parts, edu: [], now: () => 5000, t: (x) => x.ky, pushHost: noop, pushPlayer: noop, pushAll: noop, frame: noop, tell: noop, stream: noop, cue: noop, buzz: noop, stat: noop, highlight: noop, finish: noop }); m.start(); return m.playerView("p0") as Record<string, unknown>; };
-  assert.equal(mk("quiz").ans, null); assert.equal(mk("sound").ans, null); assert.equal("play" in mk("sound"), false); assert.equal("icon" in mk("quiz"), false); assert.equal(mk("whoami").me, null);
+  assert.equal(mk("quiz").ans, null); assert.equal(mk("sound").ans, null); assert.equal("play" in mk("sound"), false); assert.equal("icon" in mk("quiz"), false); assert.equal(mk("whoami").me, null); assert.equal(mk("bluff").ans, null); assert.equal(mk("bluff").why, null);
 });
 
 const res = (perf: number, i: number, extra: Partial<GameResult> = {}): GameResult => ({ id: `p${i}`, perf, played: true, label: { ky: "", en: "" }, ...extra });

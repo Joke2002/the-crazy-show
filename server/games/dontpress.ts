@@ -6,7 +6,7 @@ type Kind = "never" | "at" | "blue" | "minority" | "after" | "count" | "balloon"
 interface Ch { kind: Kind; text: LText; sec: number; weight: number; x: number; q?: string; code?: string; truth?: boolean }
 const TAUNTS: LText[] = [
   { ky: "Бир эле жолу басып көрчү…", en: "Go on, just once…" }, { ky: "Баары басып жатат!", en: "Everyone is pressing!" },
-  { ky: "Баскыч сени сүйөт.", en: "The button loves you." }, { ky: "Бассаң балмуздак берем.", en: "Press it, get ice cream." }, { ky: "Эмне, коркуп жатасыңбы?", en: "Are you scared?" },
+  { ky: "Баскыч сени сүйөт.", en: "The button loves you." }, { ky: "Бассаң балмуздак берем.", en: "Press it, get ice cream." }, { ky: "Дос, досторуң басты. Сенчи?", en: "Your friends pressed it. And you?" }, { ky: "Бул баскыч иштебейт. Текшерип көр.", en: "It doesn't work. Go on, check." }, { ky: "Манжаң өзү барып жатат…", en: "Your finger is moving by itself…" }, { ky: "Баспасаң зачет жок! (Калп)", en: "No press, no credit! (Lie)" }, { ky: "Апаң уруксат берди.", en: "Your mum said it's fine." }, { ky: "Анда мен өзүм басам!", en: "Fine, I'll press it myself!" }, { ky: "Туура, баспа… Же басасыңбы?", en: "Right, don't… or do?" }, { ky: "Эмне, коркуп жатасыңбы?", en: "Are you scared?" },
 ];
 
 /** GAME 6. The same big button, a different trap each time. */

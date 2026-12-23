@@ -1,5 +1,6 @@
 import type { LText } from "../../shared/types.ts";
 const t = (ky: string, en: string): LText => ({ ky, en });
+const same = (...x: string[]) => x.map((v) => t(v, v));
 /** o[0] is always the correct option; the game shuffles. */
 export interface ChoiceQ { q: LText; o: LText[] }
 export const CHOICE: ChoiceQ[] = [
@@ -18,6 +19,16 @@ export const CHOICE: ChoiceQ[] = [
   { q: t("«Жамийла» повестинин автору?", "Who wrote the story «Jamila»?"), o: [t("Чыңгыз Айтматов", "Chingiz Aitmatov"), t("Алыкул Осмонов", "Alykul Osmonov"), t("Токтогул", "Toktogul"), t("Лев Толстой", "Leo Tolstoy")] },
   { q: t("Бал аары канча канаттуу?", "How many wings does a honey bee have?"), o: [t("4", "4"), t("2", "2"), t("6", "6"), t("8", "8")] },
   { q: t("Дүйнөдөгү эң чоң океан?", "The largest ocean?"), o: [t("Тынч океан", "Pacific"), t("Атлантика", "Atlantic"), t("Инди океаны", "Indian"), t("Түндүк Муз", "Arctic")] },
+  { q: t("Кайсы жаныбар тик туруп уктай алат?", "Which animal can sleep standing up?"), o: [t("Ат", "Horse"), t("Ит", "Dog"), t("Мышык", "Cat"), t("Арткы партадагы студент (уруксатсыз)", "Back-row student (unofficially)")] },
+  { q: t("Адамдын канында кайсы металл бар?", "Which metal is in human blood?"), o: [t("Темир", "Iron"), t("Алтын", "Gold"), t("Күмүш", "Silver"), t("Алюминий", "Aluminium")] },
+  { q: t("Манас эпосунда Манастын жубайы ким?", "Who is Manas's wife in the epic?"), o: [t("Каныкей", "Kanykei"), t("Айчүрөк", "Aichurok"), t("Чыйырды", "Chyiyrdy"), t("Жамийла", "Jamila")] },
+  { q: t("Кайсы өлкөдө Мачу-Пикчу бар?", "Which country is Machu Picchu in?"), o: [t("Перу", "Peru"), t("Мексика", "Mexico"), t("Индия", "India"), t("Греция", "Greece")] },
+  { q: t("Кайсы газ абада эң көп?", "Which gas is most common in air?"), o: [t("Азот", "Nitrogen"), t("Кычкылтек", "Oxygen"), t("Көмүр кычкыл газы", "Carbon dioxide"), t("Гелий", "Helium")] },
+  { q: t("Кайсы планета Күнгө эң жакын?", "Which planet is closest to the Sun?"), o: [t("Меркурий", "Mercury"), t("Венера", "Venus"), t("Марс", "Mars"), t("Жер", "Earth")] },
+  { q: t("Суши кайсы өлкөнүн тамагы?", "Sushi comes from which country?"), o: [t("Япония", "Japan"), t("Таиланд", "Thailand"), t("Италия", "Italy"), t("Вьетнам", "Vietnam")] },
+  { q: t("Футболдо талаада бир командадан канча оюнчу болот?", "How many players does a football team field?"), o: same("11", "10", "12", "7") },
+  { q: t("Комуздун канча кылы бар?", "How many strings does a komuz have?"), o: same("3", "2", "4", "6") },
+  { q: t("Кыргызстандын желегинин ортосунда эмне бар?", "What is in the middle of Kyrgyzstan's flag?"), o: [t("Күн жана түндүк", "Sun and tunduk"), t("Бүркүт", "Eagle"), t("Ат", "Horse"), t("Комуз", "Komuz")] },
   { q: t("Шахматта кайсы фигура секирип өтө алат?", "Which chess piece can jump over others?"), o: [t("Ат", "Knight"), t("Пил", "Bishop"), t("Ладья", "Rook"), t("Ферзь", "Queen")] },
 ];
 export const NUMBERS: { q: LText; a: number; min: number; max: number; unit: LText }[] = [

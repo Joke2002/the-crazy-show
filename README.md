@@ -35,8 +35,8 @@ QR ачылбаса: лоббинин астынан башка даректи �
 ```
 npm run dev          # өзгөртсөң өзү жаңыланат, http://localhost:3000
 npm run typecheck
-npm test             # 40 тест: оюндар, упай, коопсуздук
-npm run loadtest     # 50 виртуалдуу телефон, 10 оюн, 10 мүнөт
+npm test             # 58 тест: оюндар, упай, коопсуздук
+npm run loadtest     # 50 виртуалдуу телефон, 16 оюн, 17 мүнөткө жакын
 npm run loadtest -- --rooms 3 --url http://localhost:3000
 ```
 

@@ -34,7 +34,7 @@ export function computeAwards(ps: AwardInput[]): Award[] {
   give("comeback", climb, 2, (p) => ({ ky: `${climb(p)} орун жогору чыкты`, en: `Climbed ${climb(p)} places` }));
   give("speed", (p) => (s(p, "reactN") >= 3 ? 10000 - avg(p) : -1), 0, (p) => ({ ky: `Орточо реакция: ${Math.round(avg(p))} мс`, en: `Average reaction: ${Math.round(avg(p))} ms` }));
   give("lucky", (p) => s(p, "luck"), 50, (p) => ({ ky: `Кокустуктан ${Math.round(s(p, "luck"))} упай`, en: `${Math.round(s(p, "luck"))} points from pure luck` }));
-  give("chaos", (p) => s(p, "chaos") + s(p, "ko") * 2, 3, (p) => ({ ky: `${s(p, "ko")} адамды кулатты`, en: `Knocked out ${s(p, "ko")} players` }));
+  give("chaos", (p) => s(p, "chaos") + s(p, "ko") * 2, 3, (p) => (s(p, "ko") ? { ky: `${s(p, "ko")} адамды кулатты`, en: `Knocked out ${s(p, "ko")} players` } : { ky: "Баарына тынчтык берген жок", en: "Gave nobody a moment of peace" }));
   give("funny", (p) => s(p, "laughs") * 3 + s(p, "funny") + s(p, "falls") + s(p, "falseStart"), 3, (p) =>
     s(p, "laughs") > 0
       ? { ky: `${s(p, "laughs")} күлкү добушу`, en: `${s(p, "laughs")} laugh votes` }

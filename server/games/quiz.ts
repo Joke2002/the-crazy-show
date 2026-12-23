@@ -1,10 +1,11 @@
 import { ICON_IDS, iconName } from "../../shared/icons.ts";
 import type { LText } from "../../shared/types.ts";
+import { TRICKS } from "../content/tricks.ts";
 import { CHOICE, NUMBERS, ODD, SEQ } from "../content/quiz.ts";
 import type { GameResult } from "../engine/types.ts";
 import { BaseGame, clamp, irnd, isNum, isObj, pick, shuffle } from "../engine/base.ts";
 
-type Kind = "speed" | "wrong" | "number" | "odd" | "picture" | "seq" | "hidden";
+type Kind = "speed" | "wrong" | "number" | "odd" | "picture" | "seq" | "hidden" | "trick" | "flee";
 interface Q { kind: Kind; q: string; code?: string; opts?: string[]; ans: number; sec: number; min?: number; max?: number; unit?: string; why?: string; icon?: string; grid?: string[] }
 const TWIST: Record<Kind, LText> = {
   speed: { ky: "Тез жооп бер!", en: "Be quick!" },
@@ -13,6 +14,8 @@ const TWIST: Record<Kind, LText> = {
   odd: { ky: "Ашыкчасын тап", en: "Find the odd one out" },
   picture: { ky: "Чоң экранда эмне жашырылган?", en: "What is hidden on the big screen?" },
   seq: { ky: "Катарды улант", en: "Continue the pattern" },
+  trick: { ky: "Тузак суроо! Эки жолу ойлон", en: "It's a trap! Think twice" },
+  flee: { ky: "Жооптор качып жүрөт. Кармап бас!", en: "The answers are running away. Catch one!" },
   hidden: { ky: "Башкача белгини таап бас!", en: "Find the different icon and tap it!" },
 };
 
@@ -24,7 +27,7 @@ export class QuizGame extends BaseGame {
   protected setup() {
     const t = this.ctx.t;
     const mk = (kind: Kind, q: string, o: string[], extra: Partial<Q> = {}): Q => { const opts = shuffle(o); return { kind, q, opts, ans: opts.indexOf(o[0]), sec: 10, ...extra }; };
-    const choice = shuffle(CHOICE), nums = shuffle(NUMBERS), odds = shuffle(ODD), seqs = shuffle(SEQ);
+    const choice = shuffle(CHOICE), nums = shuffle(NUMBERS), odds = shuffle(ODD), seqs = shuffle(SEQ), tricks = shuffle(TRICKS);
     const make: Record<Kind, () => Q> = {
       speed: () => { const c = choice.pop()!; return mk("speed", t(c.q), c.o.map(t)); },
       wrong: () => { const c = choice.pop()!; return mk("wrong", t(c.q), c.o.map(t), { sec: 9 }); },
@@ -32,10 +35,13 @@ export class QuizGame extends BaseGame {
       odd: () => { const o = odds.pop()!; return mk("odd", t({ ky: "Кайсынысы ашыкча?", en: "Which one does not belong?" }), o.o.map(t), { why: t(o.why) }); },
       picture: () => { const ic = shuffle(ICON_IDS).slice(0, 4); return mk("picture", t({ ky: "Бул эмне?", en: "What is this?" }), ic.map((x) => t(iconName(x))), { icon: ic[0], sec: 11 }); },
       seq: () => { const s = seqs.pop()!; return mk("seq", s.s, s.o, { sec: 14 }); },
+      trick: () => { const c = tricks.pop()!; return mk("trick", t(c.q), c.o.map(t), { sec: 15, why: t(c.why) }); },
+      flee: () => { const c = choice.pop()!; return mk("flee", t(c.q), c.o.map(t), { sec: 11 }); },
       hidden: () => { const [a, b] = shuffle(ICON_IDS), ans = irnd(0, 34); return { kind: "hidden", q: "", ans, grid: Array.from({ length: 35 }, (_, k) => (k === ans ? b : a)), sec: 9 }; },
     };
     const n = this.ctx.settings.pace === "fast" ? 5 : this.ctx.settings.pace === "long" ? 9 : 7;
-    const kinds = shuffle<Kind>(["speed", "wrong", "number", "odd", "picture", "seq", "hidden", "wrong", "hidden"]).slice(0, n);
+    // two traps in every quiz, the rest is a shuffled mix
+    const kinds = shuffle<Kind>(["trick", "trick", ...shuffle<Kind>(["flee", "wrong", "number", "odd", "picture", "seq", "hidden", "speed", "trick"]).slice(0, n - 2)]);
     this.qs = kinds.map((k) => make[k]());
     const edu = shuffle(this.ctx.edu.filter((q) => q.k === "choice")).slice(0, Math.floor(n / 2));
     edu.forEach((e, k) => { if (e.k === "choice") this.qs[k * 2] = mk(pick(["speed", "speed", "wrong"] as Kind[]), t(e.q), e.o.map(t), { code: e.code, sec: e.code ? 18 : 13 }); });

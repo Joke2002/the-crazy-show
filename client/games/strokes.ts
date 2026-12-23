@@ -1,5 +1,5 @@
 export interface Stroke { c: number; w: number; p: number[] }
-export const INKS = ["#1A1030", "#FF4B2E", "#FFC814", "#3FB82F", "#1F8FE8", "#7A4DFF", "#FF7FC1", "#8A5A30", "#9A93B5", "#FFFFFF"];
+export const INKS = ["#1A1030", "#EE3A24", "#FFC21A", "#3FB82F", "#1F8FE8", "#7A4DFF", "#FF7FC1", "#8A5A30", "#9A93B5", "#FFFFFF"];
 /** Coordinates are 0..1000 so every screen shows the same picture. `limit` = number of points for the replay. */
 export function drawStrokes(g: CanvasRenderingContext2D, strokes: Stroke[], size: number, limit = Infinity) {
   g.fillStyle = "#fff"; g.fillRect(0, 0, size, size); g.lineCap = g.lineJoin = "round"; const k = size / 1000; let left = limit;

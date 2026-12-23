@@ -13,6 +13,14 @@ export const DRAW_WORDS = [
 көз айнек|glasses
 кеме|ship
 балык|fish
+шар|balloon
+кар киши|snowman
+бакай|frog
+саат|clock
+автобус|bus
+китеп|book
+алма|apple
+шляпа|cap
 кактус|cactus
 робот|robot`, 1),
   ...w(`ажыдаар|dragon
@@ -29,6 +37,20 @@ export const DRAW_WORDS = [
 уктап калуу|sleeping
 селфи|selfie
 каратэ|karate
+көк бөрү|kok-boru
+бүркүт|eagle
+самокат|scooter
+көбүк|bubble
+динозавр|dinosaur
+тиш доктор|dentist
+космонавт|astronaut
+наушник|headphones
+бассейн|swimming pool
+тойчу|wedding singer
+маймыл|monkey
+коркулдоо|snoring
+баскетбол|basketball
+пират|pirate
 төө|camel
 ракета|rocket
 осьминог|octopus`, 2),
@@ -43,7 +65,18 @@ export const DRAW_WORDS = [
 кыжырдануу|anger
 жатакана|dormitory
 вай-фай|wifi
-сүйүү|love`, 3),
+сүйүү|love
+тыгын|traffic jam
+көрүнбөс адам|invisible man
+уйкусуз түн|sleepless night
+карыз|debt
+эшек миңген декан|dean on a donkey
+дедлайн|deadline
+студент кышында|student in winter
+арткы парта|back row
+физрук|PE teacher
+селфи алган мышык|cat taking a selfie
+жалкоолук|laziness`, 3),
 ];
 /** Small blocklist for names and the live guess feed (stems, lower-case). */
 export const BLOCKED = ["хуй", "хуе", "хуё", "пизд", "ебат", "ебан", "ебал", "бляд", "блят", "сука", "мудак", "пидор", "котогу", "көтүң", "котун", "котак", "амыңды", "сигей", "fuck", "shit", "bitch", "cunt", "nigg", "faggot", "dick"];

@@ -12,7 +12,7 @@ const feet = `<ellipse cx="38" cy="103" rx="12" ry="7" fill="${INK}"/><ellipse c
 
 const CAST: ((c: string) => string)[] = [
   // blob with antennae
-  (c) => `<path d="M40 24 L32 6 M70 24 L80 6" fill="none" ${S}/><circle cx="32" cy="7" r="6" fill="#FFC814" ${S}/><circle cx="80" cy="7" r="6" fill="#FFC814" ${S}/><path d="M55 18 C92 18 98 52 96 78 C94 104 78 104 55 104 C32 104 16 104 14 78 C12 52 18 18 55 18Z" fill="${c}" ${S}/>${eye(40, 52)}${eye(70, 52)}${grin(55, 74)}`,
+  (c) => `<path d="M40 24 L32 6 M70 24 L80 6" fill="none" ${S}/><circle cx="32" cy="7" r="6" fill="#FFC21A" ${S}/><circle cx="80" cy="7" r="6" fill="#FFC21A" ${S}/><path d="M55 18 C92 18 98 52 96 78 C94 104 78 104 55 104 C32 104 16 104 14 78 C12 52 18 18 55 18Z" fill="${c}" ${S}/>${eye(40, 52)}${eye(70, 52)}${grin(55, 74)}`,
   // wearing a kalpak
   (c) => `<rect x="18" y="38" width="74" height="66" rx="24" fill="${c}" ${S}/>${eye(42, 62)}${eye(70, 62)}${smile(56, 80)}<path d="M20 44 L36 8 Q55 -4 74 8 L90 44 Q55 32 20 44Z" fill="#fff" ${S}/><path d="M55 4 V34 M20 44 Q55 32 90 44" fill="none" ${S}/>`,
   // cyclops
@@ -26,9 +26,9 @@ const CAST: ((c: string) => string)[] = [
   // three eyes
   (c) => `<ellipse cx="55" cy="62" rx="44" ry="42" fill="${c}" ${S}/>${eye(28, 44, 10)}${eye(55, 34, 12)}${eye(82, 44, 10)}${grin(55, 68, 20)}`,
   // egg with bow
-  (c) => `<path d="M55 10 C84 10 96 52 94 72 C92 96 76 104 55 104 C34 104 18 96 16 72 C14 52 26 10 55 10Z" fill="${c}" ${S}/><path d="M55 20 L34 8 V32 Z M55 20 L76 8 V32 Z" fill="#FF4B2E" ${S}/>${eye(42, 56)}${eye(70, 56)}${oh(56, 78, 5)}`,
+  (c) => `<path d="M55 10 C84 10 96 52 94 72 C92 96 76 104 55 104 C34 104 18 96 16 72 C14 52 26 10 55 10Z" fill="${c}" ${S}/><path d="M55 20 L34 8 V32 Z M55 20 L76 8 V32 Z" fill="#EE3A24" ${S}/>${eye(42, 56)}${eye(70, 56)}${oh(56, 78, 5)}`,
   // headphones
-  (c) => `<circle cx="55" cy="60" r="42" fill="${c}" ${S}/><path d="M14 58 C10 4 100 4 96 58" fill="none" ${S}/><rect x="4" y="48" width="18" height="30" rx="8" fill="#FF4B2E" ${S}/><rect x="88" y="48" width="18" height="30" rx="8" fill="#FF4B2E" ${S}/>${eye(42, 54)}${eye(70, 54)}${smile(56, 74, 14)}`,
+  (c) => `<circle cx="55" cy="60" r="42" fill="${c}" ${S}/><path d="M14 58 C10 4 100 4 96 58" fill="none" ${S}/><rect x="4" y="48" width="18" height="30" rx="8" fill="#EE3A24" ${S}/><rect x="88" y="48" width="18" height="30" rx="8" fill="#EE3A24" ${S}/>${eye(42, 54)}${eye(70, 54)}${smile(56, 74, 14)}`,
   // glasses bean
   (c) => `<rect x="20" y="8" width="70" height="96" rx="34" fill="${c}" ${S}/><circle cx="40" cy="46" r="15" fill="#fff" ${S}/><circle cx="72" cy="46" r="15" fill="#fff" ${S}/><path d="M55 46 h2" ${S}/><circle cx="43" cy="48" r="5" fill="${INK}"/><circle cx="69" cy="48" r="5" fill="${INK}"/>${grin(56, 74, 14)}`,
   // spiky star
@@ -36,11 +36,11 @@ const CAST: ((c: string) => string)[] = [
   // cat-ish
   (c) => `<path d="M18 44 L16 8 L44 24 H66 L94 8 L92 44 C104 104 80 104 55 104 C30 104 6 104 18 44Z" fill="${c}" ${S}/>${eye(38, 56)}${eye(72, 56)}<path d="M49 72 h12 l-6 7z" fill="${INK}"/>${smile(55, 82, 10)}`,
   // robot
-  (c) => `<path d="M55 22 V6" ${S}/><circle cx="55" cy="6" r="6" fill="#FF4B2E" ${S}/><rect x="14" y="22" width="82" height="60" rx="10" fill="${c}" ${S}/><rect x="28" y="82" width="54" height="20" rx="6" fill="#fff" ${S}/><rect x="26" y="38" width="22" height="18" rx="4" fill="#fff" ${S}/><rect x="62" y="38" width="22" height="18" rx="4" fill="#fff" ${S}/><circle cx="39" cy="48" r="5" fill="${INK}"/><circle cx="75" cy="48" r="5" fill="${INK}"/><path d="M38 68 h34" ${S}/>`,
+  (c) => `<path d="M55 22 V6" ${S}/><circle cx="55" cy="6" r="6" fill="#EE3A24" ${S}/><rect x="14" y="22" width="82" height="60" rx="10" fill="${c}" ${S}/><rect x="28" y="82" width="54" height="20" rx="6" fill="#fff" ${S}/><rect x="26" y="38" width="22" height="18" rx="4" fill="#fff" ${S}/><rect x="62" y="38" width="22" height="18" rx="4" fill="#fff" ${S}/><circle cx="39" cy="48" r="5" fill="${INK}"/><circle cx="75" cy="48" r="5" fill="${INK}"/><path d="M38 68 h34" ${S}/>`,
   // melting ice cream
   (c) => `<path d="M26 60 L55 108 L84 60Z" fill="#FFC27A" ${S}/><path d="M14 56 C8 6 102 6 96 56 C96 72 82 70 80 60 C76 78 62 76 60 62 C54 78 42 74 40 62 C34 74 14 72 14 56Z" fill="${c}" ${S}/>${eye(40, 40)}${eye(70, 40)}${oh(55, 56, 5)}`,
   // mushroom
-  (c) => `<rect x="32" y="50" width="46" height="54" rx="18" fill="#FFF4DC" ${S}/><path d="M8 56 C8 0 102 0 102 56 Q55 70 8 56Z" fill="${c}" ${S}/><circle cx="34" cy="30" r="8" fill="#fff"/><circle cx="66" cy="22" r="10" fill="#fff"/><circle cx="84" cy="42" r="6" fill="#fff"/>${eye(45, 74, 8)}${eye(66, 74, 8)}${smile(55, 88, 7)}`,
+  (c) => `<rect x="32" y="50" width="46" height="54" rx="18" fill="#FFFAF2" ${S}/><path d="M8 56 C8 0 102 0 102 56 Q55 70 8 56Z" fill="${c}" ${S}/><circle cx="34" cy="30" r="8" fill="#fff"/><circle cx="66" cy="22" r="10" fill="#fff"/><circle cx="84" cy="42" r="6" fill="#fff"/>${eye(45, 74, 8)}${eye(66, 74, 8)}${smile(55, 88, 7)}`,
   // sleepy cloud with moustache
   (c) => `<path d="M26 96 C2 96 4 62 24 60 C18 26 58 18 66 38 C88 26 108 50 92 66 C108 78 100 96 84 96Z" fill="${c}" ${S}/><path d="M32 58 q8 8 16 0 M60 58 q8 8 16 0" fill="none" ${S}/><path d="M54 74 C44 62 32 72 28 80 C40 84 50 82 54 76 C58 82 68 84 80 80 C76 72 64 62 54 74Z" fill="${INK}"/>`,
 ];

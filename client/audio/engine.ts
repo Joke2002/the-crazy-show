@@ -82,6 +82,15 @@ const FX: Record<string, Fx> = {
   fanfare: (o) => { ([[67, 0], [67, 0.14], [67, 0.28], [72, 0.42], [76, 0.72], [79, 0.9], [84, 1.15]] as const).forEach(([m, a]) => { tone(o, "sawtooth", N(m), N(m), a, 0.32, 0.09, 0.02); tone(o, "square", N(m - 12), N(m - 12), a, 0.32, 0.07, 0.02); }); noise(o, "highpass", 5000, 3000, 0.6, 1.15, 1.6, 0.16); },
   sadhorn: (o) => { [62, 61, 60].forEach((m, i) => tone(o, "sawtooth", N(m), N(m), i * 0.3, 0.28, 0.12, 0.03)); tone(o, "sawtooth", N(59), N(56), 0.9, 0.9, 0.13, 0.04); },
   event: (o) => { arp([72, 71, 72, 71, 72, 79], 0.07, "sawtooth", 0.08, 0.1)(o); FX.slam({ ...o, t: o.t + 0.42 }); },
+  creak: (o) => { for (let i = 0; i < 7; i++) tone(o, "sawtooth", 180 + i * 22, 210 + i * 24, i * 0.07, 0.06, 0.12); },
+  stare: (o) => { tone(o, "sawtooth", N(47), N(47), 0, 0.5, 0.16, 0.01); tone(o, "sawtooth", N(53), N(53), 0, 0.5, 0.14, 0.01); tone(o, "sine", 70, 40, 0, 0.4, 0.6); },
+  hum: (o) => [0, 2, 4, 2].forEach((m, i) => tone(o, "triangle", N(72 + m), N(72 + m), i * 0.13, 0.12, 0.16, 0.02)),
+  caught: (o) => { tone(o, "square", 700, 180, 0, 0.3, 0.13); tone(o, "square", 500, 120, 0.12, 0.35, 0.1); },
+  slip: (o) => tone(o, "sine", 900, 220, 0, 0.28, 0.16, 0.02),
+  thud: (o) => { tone(o, "sine", 170, 60, 0, 0.12, 0.5); noise(o, "lowpass", 900, 300, 1, 0, 0.06, 0.2); },
+  perfect: (o) => { FX.thud(o); arp([79, 86, 91], 0.05, "triangle", 0.16, 0.16)({ ...o, t: o.t + 0.03 }); },
+  topple: (o) => { [0, 0.09, 0.2, 0.33].forEach((a) => { noise(o, "lowpass", 1200, 200, 1, a, 0.12, 0.35); tone(o, "sine", 200 - a * 200, 50, a, 0.12, 0.35); }); },
+  splat: (o) => { noise(o, "lowpass", 1700, 260, 2, 0, 0.18, 0.5); tone(o, "sine", 420, 90, 0, 0.14, 0.25); },
   ping: (o) => tone(o, "sine", 1500, 1500, 0, 0.12, 0.12), applause: (o) => { for (let i = 0; i < 70; i++) noise(o, "bandpass", 900 + Math.random() * 1800, 900, 2, Math.random() * 2.2, 0.05, 0.13); },
 };
 const lastAt = new Map<string, number>();
@@ -105,6 +114,12 @@ const G: Record<string, Groove> = {
   race: { bpm: 160, root: 45, scale: MAJ, kick: "x...x...x...x...", snare: "....x.......x.x.", hat: "x.x.x.x.x.x.x.x.", bass: "0.0.0.0.3.3.4.4.", lead: "7..7..5.4..4..2.", wave: "sawtooth" },
   whoami: { bpm: 108, root: 38, scale: MIN, kick: "x.......x..x....", snare: "....x.......x...", hat: "x..x..x.x..x..x.", bass: "0..2..3..2..0..5", lead: "....7.5.....4.2.", wave: "triangle", swing: 0.25 },
   quiz: { bpm: 122, root: 43, scale: MAJ, kick: "x...x...x...x...", snare: "....x.......x...", hat: "..x...x...x...x.", bass: "0..0..3.4..4..5.", lead: "2.4.....5.4.....", wave: "square" },
+  freeze: { bpm: 116, root: 48, scale: MAJ, kick: "x...x...x...x...", snare: "................", hat: "..x...x...x...x.", bass: "0...4...0...4...", lead: "7.7.5.5.4.4.2...", wave: "triangle" },
+  paint: { bpm: 144, root: 42, scale: MIN, kick: "x..x..x.x..x..x.", snare: "....x.......x...", hat: "x.xxx.xxx.xxx.xx", bass: "0.0.3.3.5.5.4.4.", lead: "7...5.7...4.5...", wave: "square" },
+  tug: { bpm: 150, root: 38, scale: MIN, kick: "x...x...x...x...", snare: "x.x...x.x.x...x.", hat: "................", bass: "0.0.0.0.0.0.3.4.", lead: "0...4...0...5.4.", wave: "sawtooth" },
+  tower: { bpm: 102, root: 45, scale: MAJ, kick: "x.......x.......", snare: "....x.......x...", hat: "x.x.x.x.x.x.x.x.", bass: "0..0..3...4..4..", lead: "0.2.4.5.7.5.4.2.", wave: "sine" },
+  bluff: { bpm: 94, root: 40, scale: PHR, kick: "x.....x...x.....", snare: "....x.......x...", hat: "x.xxx.xxx.xxx.xx", bass: "0..0.1..0..4.3..", lead: "....7...5...4...", wave: "triangle", swing: 0.3 },
+  herd: { bpm: 118, root: 45, scale: MAJ, kick: "x...x...x...x...", snare: "....x..x....x...", hat: "..x...x...x...x.", bass: "0..2..4..2..0..5", lead: "4.4.2...4.4.7...", wave: "square", swing: 0.12 },
   finale: { bpm: 132, root: 45, scale: MAJ, kick: "x...x...x...x...", snare: "....x.......x.xx", hat: "x.xxx.xxx.xxx.xx", bass: "0.003.334.445.45", lead: "7.7.5.7.4.5.7...", wave: "sawtooth" },
 };
 let timer: ReturnType<typeof setInterval> | null = null, cur: string | null = null, step = 0, nextT = 0, bus: GainNode | null = null;

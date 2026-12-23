@@ -10,6 +10,12 @@ import { SoundGame } from "./sound.ts";
 import { RaceGame } from "./race.ts";
 import { WhoAmIGame } from "./whoami.ts";
 import { QuizGame } from "./quiz.ts";
+import { FreezeGame } from "./freeze.ts";
+import { PaintGame } from "./paint.ts";
+import { TugGame } from "./tug.ts";
+import { TowerGame } from "./tower.ts";
+import { BluffGame } from "./bluff.ts";
+import { HerdGame } from "./herd.ts";
 
 /** Add a new mini-game here (server) and in client/games/registry.tsx (screens). Nothing else changes. */
 export const REGISTRY: Record<GameId, GameDefinition> = {
@@ -23,4 +29,10 @@ export const REGISTRY: Record<GameId, GameDefinition> = {
   race: { id: "race", minPlayers: 1, create: () => new RaceGame() },
   whoami: { id: "whoami", minPlayers: 2, create: () => new WhoAmIGame() },
   quiz: { id: "quiz", minPlayers: 1, create: () => new QuizGame() },
+  freeze: { id: "freeze", minPlayers: 1, create: () => new FreezeGame() },
+  paint: { id: "paint", minPlayers: 2, create: () => new PaintGame() },
+  tug: { id: "tug", minPlayers: 2, create: () => new TugGame() },
+  tower: { id: "tower", minPlayers: 1, create: () => new TowerGame() },
+  bluff: { id: "bluff", minPlayers: 1, create: () => new BluffGame() },
+  herd: { id: "herd", minPlayers: 3, create: () => new HerdGame() },
 };

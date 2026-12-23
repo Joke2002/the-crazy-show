@@ -39,7 +39,7 @@ export function MemoryRow({ v, size }: { v: V; size: string }) {
   const now = useRoomTime(80), items = v.items as { i: string; f: boolean }[]; const t0 = (now - v.from - 500) / 1000;
   if (v.mode === "flash") { const k = Math.floor(t0 / Math.max(0.5, ((v.until - v.from) / 1000 - 1) / items.length)), x = items[k]; return <div className="grid place-items-center" style={{ height: `calc(${size} * 2)` }}>{x && <Icon key={k} id={x.i} size={`calc(${size} * 1.9)`} className="a-pop" />}</div>; }
   if (v.mode === "wheel") return <div className="relative" style={{ width: `calc(${size} * 4.4)`, height: `calc(${size} * 4.4)`, transform: `rotate(${t0 * 34}deg)` }}>{items.map((x, k) => { const a = (k / items.length) * 6.283 - 1.57; return <span key={k} className="absolute" style={{ left: `calc(50% + ${Math.cos(a)} * ${size} * 1.65 - ${size} / 2)`, top: `calc(50% + ${Math.sin(a)} * ${size} * 1.65 - ${size} / 2)` }}><Icon id={x.i} size={size} /><b className="absolute grid place-items-center rounded-full bg-[#1A1030] text-white" style={{ right: "-12%", top: "-12%", width: "42%", height: "42%", fontSize: `calc(${size} * .27)` }}>{k + 1}</b></span>; })}</div>;
-  return <div className="flex flex-wrap justify-center" style={{ gap: `calc(${size} * .22)` }}>{items.map((x, k) => <span key={k} className="a-pop relative" style={{ animationDelay: `${k * 0.09}s` }}><Icon id={x.i} size={size} style={x.f ? { opacity: 0.45 } : undefined} />{x.f && <svg viewBox="0 0 48 48" className="absolute inset-0"><path d="M6 6L42 42M42 6L6 42" stroke="#FF4B2E" strokeWidth="7" strokeLinecap="round" /></svg>}</span>)}</div>;
+  return <div className="flex flex-wrap justify-center" style={{ gap: `calc(${size} * .22)` }}>{items.map((x, k) => <span key={k} className="a-pop relative" style={{ animationDelay: `${k * 0.09}s` }}><Icon id={x.i} size={size} style={x.f ? { opacity: 0.45 } : undefined} />{x.f && <svg viewBox="0 0 48 48" className="absolute inset-0"><path d="M6 6L42 42M42 6L6 42" stroke="#EE3A24" strokeWidth="7" strokeLinecap="round" /></svg>}</span>)}</div>;
 }
 export const modeText = (m: string, t: (a: string, b: string) => string) => ({ row: t("Катарды эсте!", "Remember the row!"), fakes: t("Чийилгендерин эсептебе!", "Ignore the crossed-out ones!"), flash: t("Бирден жарк этет. Көзүңдү ирмебе!", "One at a time. Don't blink!"), wheel: t("Айланып жатса да, 1ден баштап эсте!", "It spins! Start from number 1!"), reverse: t("Азыр эсте, анан АРТЫНАН АЛДЫГА бас!", "Remember it, then tap it BACKWARDS!") })[m];
 export function MemoryHost({ view: v }: { view: V }) {
@@ -53,8 +53,8 @@ export function MemoryHost({ view: v }: { view: V }) {
   </Center>;
 }
 /* ------------------------------------------------------------- DON'T PRESS */
-export function BigButton({ down, color = "#FF4B2E", size }: { down?: boolean; color?: string; size: string }) {
-  return <svg viewBox="0 0 200 170" style={{ width: size }} aria-hidden><ellipse cx="100" cy="126" rx="96" ry="42" fill="#1A1030" /><ellipse cx="100" cy="118" rx="90" ry="38" fill="#FFF4DC" stroke="#1A1030" strokeWidth="6" /><g style={{ transform: down ? "translateY(22px)" : undefined, transition: "transform .08s" }}><path d="M34 66 V108 C34 142 166 142 166 108 V66Z" fill={color} stroke="#1A1030" strokeWidth="6" style={{ filter: "brightness(.72)" }} /><ellipse cx="100" cy="64" rx="66" ry="34" fill={color} stroke="#1A1030" strokeWidth="6" /><ellipse cx="82" cy="52" rx="24" ry="8" fill="#fff" opacity=".45" /></g></svg>;
+export function BigButton({ down, color = "#EE3A24", size }: { down?: boolean; color?: string; size: string }) {
+  return <svg viewBox="0 0 200 170" style={{ width: size }} aria-hidden><ellipse cx="100" cy="126" rx="96" ry="42" fill="#1A1030" /><ellipse cx="100" cy="118" rx="90" ry="38" fill="#FFFAF2" stroke="#1A1030" strokeWidth="6" /><g style={{ transform: down ? "translateY(22px)" : undefined, transition: "transform .08s" }}><path d="M34 66 V108 C34 142 166 142 166 108 V66Z" fill={color} stroke="#1A1030" strokeWidth="6" style={{ filter: "brightness(.72)" }} /><ellipse cx="100" cy="64" rx="66" ry="34" fill={color} stroke="#1A1030" strokeWidth="6" /><ellipse cx="82" cy="52" rx="24" ry="8" fill="#fff" opacity=".45" /></g></svg>;
 }
 export function DontPressHost({ view: v }: { view: V }) {
   const t = useT(), now = useRoomTime(50), el = (now - v.from) / 1000, live = v.stage === "live";
@@ -87,8 +87,8 @@ export function SoundHost({ view: v }: { view: V }) {
 export function QuizHost({ view: v }: { view: V }) {
   const t = useT(), now = useRoomTime(120), k = Math.min(1, (now - v.from) / Math.max(1, v.until - v.from)), rev = v.stage === "reveal";
   return <Center style={{ gap: u(2.4) }}>
-    <div className={`display ${v.kind === "wrong" ? "a-wob" : ""}`} style={{ fontSize: u(4), background: v.kind === "wrong" ? "#FF4B2E" : "#1A1030", color: "#fff", borderRadius: 999, padding: `${u(0.9)} ${u(3)} ${u(1.1)}` }}>{v.twist}</div>
-    {v.q && <div className="display" style={{ fontSize: v.code || v.icon ? u(4.6) : u(6.4), maxWidth: u(86) }}>{v.q}</div>}
+    <div className={`display ${v.kind === "wrong" ? "a-wob" : ""}`} style={{ fontSize: u(4), background: v.kind === "wrong" ? "#EE3A24" : "#1A1030", color: "#fff", borderRadius: 999, padding: `${u(0.9)} ${u(3)} ${u(1.1)}` }}>{v.twist}</div>
+    {v.q && <div className="display" style={{ fontSize: u(v.code || v.icon ? 4.6 : v.q.length > 60 ? 4.8 : 6.4), maxWidth: u(86) }}>{v.q}</div>}
     {v.code && <Code size={u(2.1)}>{v.code}</Code>}
     {v.icon && <div className="grid shrink-0 place-items-center overflow-hidden rounded-3xl bg-[var(--cream)]" style={{ width: u(15), height: u(15) }}><Icon id={v.icon} size={rev ? "78%" : `${(3.4 - k * 2.4) * 78}%`} style={{ filter: rev ? undefined : `blur(calc(var(--u) * ${(1 - k) * 1.6})) saturate(${k})`, transform: rev ? undefined : `rotate(${(1 - k) * 160}deg)`, transition: "all .15s linear" }} /></div>}
     {v.opts && <HostOptions opts={v.opts} ans={v.ans} counts={v.counts} wrongMode={v.kind === "wrong"} />}
@@ -126,7 +126,7 @@ export function DrawHost({ view: v }: { view: V }) {
     <div className="flex h-full flex-col" style={{ width: u(36), gap: u(1.6) }}>
       {v.stage === "reveal" ? <div className="a-pop display" style={{ fontSize: u(8) }}>{v.word}</div> : <div className="self-start"><Mask w={v.mask} size={u(5)} /></div>}
       <div className="font-bold" style={{ fontSize: u(2.4) }}>{t(`${solved} адам тапты`, `${solved} guessed it`)}</div>
-      <div className="flex min-h-0 flex-1 flex-col justify-end overflow-hidden" style={{ gap: u(0.8) }}><AnimatePresence initial={false}>{feed.slice(-9).map((f, i) => <motion.div key={feed.length - Math.min(9, feed.length) + i} initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="self-start rounded-2xl font-semibold" style={{ fontSize: u(2.1), padding: `${u(0.6)} ${u(1.4)}`, background: f.k === "ok" ? "#7BD13B" : f.k === "close" ? "#FFC814" : "#FFF4DC", color: "#1A1030" }}>{f.n ?? t("Белгисиз", "Someone")}{f.k === "ok" ? t(" тапты!", " got it!") : `: ${f.t}`}</motion.div>)}</AnimatePresence></div>
+      <div className="flex min-h-0 flex-1 flex-col justify-end overflow-hidden" style={{ gap: u(0.8) }}><AnimatePresence initial={false}>{feed.slice(-9).map((f, i) => <motion.div key={feed.length - Math.min(9, feed.length) + i} initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="self-start rounded-2xl font-semibold" style={{ fontSize: u(2.1), padding: `${u(0.6)} ${u(1.4)}`, background: f.k === "ok" ? "#7BD13B" : f.k === "close" ? "#FFC21A" : "#FFFAF2", color: "#1A1030" }}>{f.n ?? t("Белгисиз", "Someone")}{f.k === "ok" ? t(" тапты!", " got it!") : `: ${f.t}`}</motion.div>)}</AnimatePresence></div>
     </div>
   </div>;
 }
@@ -146,7 +146,7 @@ export function WhoHost({ view: v }: { view: V }) {
     {v.stage === "ask" && <div className="display a-blink" style={{ fontSize: u(5) }}>{t("Суроо тандап жатат…", "Choosing a question…")}</div>}
     {(v.stage === "vote" || v.stage === "answer") && <div className="ticket a-pop display" style={{ fontSize: u(7), padding: `${u(2)} ${u(6)}` }}>{v.q}</div>}
     {v.stage === "vote" && <div className="pill" style={{ fontSize: u(2.2) }}><span className="tab">{v.votes}</span> {t("жооп келди", "votes in")}</div>}
-    {v.stage !== "vote" && v.log.length > 0 && v.stage !== "end" && <div className="flex flex-wrap justify-center" style={{ gap: u(1), maxWidth: u(84) }}>{v.log.map((l: V, i: number) => <span key={i} className="pill" style={{ fontSize: u(2), background: l.yes >= l.no ? "#7BD13B" : "#FF4B2E", color: l.yes >= l.no ? "#1A1030" : "#fff" }}>{l.q} {yn(l.yes >= l.no)} ({l.yes}:{l.no})</span>)}</div>}
+    {v.stage !== "vote" && v.log.length > 0 && v.stage !== "end" && <div className="flex flex-wrap justify-center" style={{ gap: u(1), maxWidth: u(84) }}>{v.log.map((l: V, i: number) => <span key={i} className="pill" style={{ fontSize: u(2), background: l.yes >= l.no ? "#7BD13B" : "#EE3A24", color: l.yes >= l.no ? "#1A1030" : "#fff" }}>{l.q} {yn(l.yes >= l.no)} ({l.yes}:{l.no})</span>)}</div>}
     {v.stage === "end" && <div className="a-pop"><div className="display" style={{ fontSize: u(4) }}>{v.win ? t("Тапты! Ал чындап эле", "Got it! They really were") : t("Таба албады. Ал", "No luck. They were")}</div><div className="display" style={{ fontSize: u(12), color: "var(--accent)" }}>{v.reveal}</div></div>}
   </Center>;
 }

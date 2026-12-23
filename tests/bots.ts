@@ -1,5 +1,6 @@
 /** Simulated phones. They only see what a real phone receives, so they also prove the views are sufficient to play. */
 import type { GameId } from "../shared/types.ts";
+import { swingX } from "../shared/tower.ts";
 import { LAP, obLat } from "../shared/race.ts";
 const R = Math.random, ri = (n: number) => Math.floor(R() * n);
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -19,7 +20,7 @@ export function think(game: GameId, v: any, f: any, m: BotMem, now: number, skil
       }
     }
     // falls through to random flailing
-    case "wobble": {
+    case "wobble": case "paint": {
       const a = R() * 6.28; if (R() < 0.45) return { m: [Math.round(Math.cos(a) * 100), Math.round(Math.sin(a) * 100)] };
       return R() < 0.3 ? { j: 1 } : null;
     }
@@ -60,6 +61,11 @@ export function think(game: GameId, v: any, f: any, m: BotMem, now: number, skil
       }
       return null;
     }
+    case "freeze": { if (v.done) return null; const run = v.st === "go"; if (run !== !!m.h && R() < 0.35 + skill * 0.6) { m.h = run; return { h: run ? 1 : 0 }; } return null; }
+    case "tug": return v.st === "pull" ? (R() < 0.4 + skill * 0.6 ? { t: 1 } : null) : v.st === "hold" && R() < 0.06 * (1 - skill) ? { t: 1 } : null;
+    case "tower": { if (now < v.lock || now - v.t0 < 250) return null; const x = Math.abs(swingX(v, now)); return x < 12 + (1 - skill) * 40 || R() < 0.01 ? { t: 1 } : null; }
+    case "bluff": return v.stage === "ask" && !v.my && R() < 0.08 ? { o: ri(3), b: 1 + ri(3) } : null;
+    case "herd": return v.stage === "ask" && v.my === null && R() < 0.12 ? { o: R() < skill ? 0 : ri(4) } : null;
     case "sound": return v.stage === "play" && v.my === null && R() < 0.12 ? { o: ri(4) } : R() < 0.002 ? { c: 1 } : null;
     case "quiz": {
       if (v.stage !== "ask" || v.my !== null || R() > 0.12) return null;

@@ -57,4 +57,33 @@ export const JOKES: LText[] = [
   f("Кийинки оюн оңой. (Калп.)", "The next game is easy. (Lie.)"),
   f("Акыркы орун дагы орун.", "Last place is still a place."),
   f("Батарея 5%? Баатырлар ошентип ойнойт.", "5% battery? That's how heroes play."),
+  f("Ким «мен утулсам да болот» десе, ал калп айтат.", "Whoever says “I don't mind losing” is lying."),
+  f("Мен силердин жоопторуңарды окудум. Врачка көрүнөм.", "I read your answers. I am seeing a doctor."),
+  f("Телефонуң ысып кеттиби? Демек, ал да тырышып жатат.", "Phone getting hot? It is trying too."),
+  f("Декан келе жатат! …Жок, көлөкө экен. Улантабыз.", "The dean is coming! …No, a shadow. Carry on."),
+  f("Биринчи орун — убактылуу. Акыркы орун — чын достук.", "First place is temporary. Last place is a lifestyle."),
+  f("Сен күлдүң. Мен көрдүм.", "You laughed. I saw it."),
+  f("Эгер эч нерсе түшүнбөсөң — баары пландагыдай.", "If you understand nothing, all is going to plan."),
+  f("Жаныңдагыга кара. Ал сенин атаандашың. Жылмай.", "Look at your neighbour. That's your rival. Smile."),
+  f("Бул шоуну үч мышык жана бир инженер жасаган.", "This show was built by three cats and one engineer."),
+  f("Кийинки раундда бирөө кыйкырат. Мен билем, ким.", "Someone will scream next round. I know who."),
+  f("Илимий факт: Дууду дайыма туура айтат. Булак: Дууду.", "Scientific fact: Duudu is always right. Source: Duudu."),
+  f("Суу ичтиңби? Ич. Мен күтөм. Болду, күттүм.", "Had some water? Drink. I'll wait. Done waiting."),
+  f("Утуп жаткандар, жалынуу башталсын.", "Leaders, you may start bragging."),
+  f("Калгандарга: план Б бар. Биз аны билбейбиз.", "Everyone else: there is a plan B. We don't know it."),
+  f("Ушул раунддан кийин баары өзгөрөт. Же өзгөрбөйт.", "After this round everything changes. Or not."),
+  f("Мугалим да ойноп жатабы? Оой, эсепке ал!", "Is the teacher playing too? Mark that down!"),
+];
+export const LOSE_LINES: LText[] = [
+  f("Бул жеңилүү эмес, бул — жаңы стратегия.", "That's not losing, that's a new strategy."), f("Экран күнөөлүү. Мен күбөмүн.", "Blame the screen. I'm your witness."),
+  f("Легендалар да ушинтип баштаган.", "Legends started like this."), f("Сен бизди күлдүрдүң. Бул да өнөр.", "You made us laugh. That's a talent."),
+  f("Кийинкисинде баарын таң калтырасың.", "You'll shock them next round."), f("Манжаң чарчадыбы? Экинчисин ал.", "Finger tired? Use the other one."),
+  f("Нөл да сан. Болгондо да жуп.", "Zero is a number too. An even one."), f("Мен сенде бир нерсе бар дегем. Издеп жатам.", "I said you've got something. Still looking."),
+];
+export const WIN_LINES: LText[] = [
+  f("Оттой жанып турасың!", "You're on fire!"), f("Калгандар азыр сага ачууланып жатат.", "The others are mad at you now."), f("Бул кокустукпу же таланты?", "Luck or talent?"),
+  f("Дууду сага кол чаап жатат.", "Duudu is clapping for you."), f("Ушинтип кете берсең, автограф даярда.", "Keep it up and prepare autographs."), f("Чемпиондун жыты келип жатат.", "I smell a champion."),
+];
+export const WAIT_LINES: LText[] = [
+  f("Барабан айланып жатат…", "The wheel is spinning…"), f("Жакшы көргөн оюнуң чыксын деп тиле!", "Wish for your favourite!"), f("Дем ал. Бири чыгат азыр…", "Breathe. Here it comes…"), f("Кокустук тандап жатат. Ага ишенбе.", "Chance is choosing. Don't trust it."),
 ];

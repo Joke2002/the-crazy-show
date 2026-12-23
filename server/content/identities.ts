@@ -35,5 +35,13 @@ export const IDENTITIES: Identity[] = [
   { id: "sock", n: t("Жоголгон байпак", "Lost sock"), yes: ["home", "real", "touch"], clue: t("Кир жуугуч машина аны жеп койгон.", "The washing machine ate it.") },
   { id: "volcano", n: t("Вулкан", "Volcano"), yes: ["big", "real", "scary", "noise"], clue: t("Ачуусу келсе бүт шаар качат.", "When it's angry, the whole town runs.") },
   { id: "ghost", n: t("Арбак", "Ghost"), yes: ["home", "flies", "scary", "noise"], clue: t("Дубалдан өтөт, бирок ижара төлөбөйт.", "Walks through walls, pays no rent.") },
+  { id: "astronaut", n: t("Космонавт", "Astronaut"), yes: ["alive", "flies", "real", "touch", "legs", "person", "noise"], clue: t("Жумушка ракета менен барат.", "Commutes by rocket.") },
+  { id: "popcorn", n: t("Попкорн", "Popcorn"), yes: ["home", "edible", "real", "touch", "noise"], clue: t("Кинонун башкы каарманы, бирок титрде аты жок.", "The real star of every film, never in the credits.") },
+  { id: "lift", n: t("Лифт", "Elevator"), yes: ["big", "electric", "real", "touch", "noise"], clue: t("Дайыма сен шашканда бузулат.", "Always breaks when you are in a hurry.") },
+  { id: "selfie", n: t("Селфи таякчасы", "Selfie stick"), yes: ["real", "touch"], clue: t("Колуңду бир метрге узартат.", "Makes your arm a metre longer.") },
+  { id: "cloud", n: t("Булут", "Cloud"), yes: ["big", "flies", "real"], clue: t("Файлдарың ошол жакта экен дешет.", "They say your files live there.") },
+  { id: "shark", n: t("Акула", "Shark"), yes: ["alive", "big", "real", "touch", "scary"], clue: t("Чыкканда музыка өзгөрөт.", "The music changes when it arrives.") },
+  { id: "alarm", n: t("Ойготкуч", "Alarm clock"), yes: ["home", "electric", "real", "touch", "noise", "scary"], clue: t("Аны күн сайын чаап турушат, ал кайра кыйкырат.", "Gets slapped daily and screams again.") },
+  { id: "shadow", n: t("Көлөкө", "Shadow"), yes: ["home", "real"], clue: t("Артыңдан калбайт, бирок карызың жок.", "Follows you everywhere, wants nothing.") },
   { id: "chicken", n: t("Тоок", "Chicken"), yes: ["alive", "edible", "real", "touch", "legs", "noise"], clue: t("Канаты бар, бирок учканы уят.", "Has wings, flies terribly.") },
 ];

@@ -4,7 +4,8 @@ export type LText = { ky: string; en: string };
 
 export type GameId =
   | "lava" | "reflex" | "draw" | "memory" | "wobble"
-  | "dontpress" | "sound" | "race" | "whoami" | "quiz";
+  | "dontpress" | "sound" | "race" | "whoami" | "quiz"
+  | "freeze" | "paint" | "tug" | "tower" | "bluff" | "herd";
 
 export type EventId =
   | "double" | "reverse" | "sudden" | "chaos" | "lucky"

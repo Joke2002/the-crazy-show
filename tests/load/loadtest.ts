@@ -1,6 +1,6 @@
 /**
  * Plays whole shows with simulated phones over real sockets.
- *   npm run loadtest                         one room, 50 phones, all ten games, private server
+ *   npm run loadtest                         one room, 50 phones, all games, private server
  *   npm run loadtest -- --rooms 3            three rooms at once
  *   npm run loadtest -- --url https://...    against a deployed server
  */
@@ -43,7 +43,7 @@ async function room(n: number) {
   }, 180);
   const pinger = setInterval(() => { const b = bots[Math.floor(Math.random() * P)], t = performance.now(); if (b.s.connected) b.s.timeout(5000).emit("time", (e: unknown) => rtts.push(e ? 5000 : performance.now() - t)); }, 60);
   // flaky Wi-Fi: phones vanish mid-show and come back with their token
-  const flaky = setInterval(async () => { const b = bots[Math.floor(Math.random() * P)]; if (!b.s.connected || Math.random() * 100 > DROP * 4) return; b.s.disconnect(); await wait(500 + Math.random() * 1500); try { const s = await connect(); b.wire(s); const r = await ask<any>(s, "player:resume", { code: st.code, token: b.tok }); if (r.me.id !== b.id) problems.push("resumed as somebody else"); b.s = s; b.seq = 0; b.view = r.view; } catch (e) { problems.push(`resume failed: ${(e as Error).message}`); } }, 1500);
+  const flaky = setInterval(async () => { const b = bots[Math.floor(Math.random() * P)]; if (!b.s.connected || Math.random() * 100 > DROP * 4) return; b.s.disconnect(); await wait(500 + Math.random() * 1500); try { const s = await connect(); b.wire(s); const r = await ask<any>(s, "player:resume", { code: st.code, token: b.tok }); if (r.me.id !== b.id) problems.push("resumed as somebody else"); b.s = s; b.seq = 0; b.view = r.view; b.score = r.me.score; } catch (e) { problems.push(`resume failed: ${(e as Error).message}`); } }, 1500);
   while (!result) await wait(200);
   clearInterval(loop); clearInterval(pinger); clearInterval(flaky); await wait(2600);
   if (rounds !== games.length) problems.push(`room ${n}: ${rounds} rounds scored instead of ${games.length}`);
